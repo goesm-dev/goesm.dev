@@ -3,6 +3,7 @@
   "short_name": "goesm",
   "description": "Compile Go packages into native ES modules: plain JavaScript, no WebAssembly.",
   "start_url": "/",
+  "scope": "/",
   "display": "browser",
   "background_color": "#000000",
   "theme_color": "#0b0f1a",

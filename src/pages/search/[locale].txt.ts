@@ -8,6 +8,6 @@ export function getStaticPaths() {
 }
 
 export const GET: APIRoute = ({ params }) =>
-  new Response(rt.toJSString(SearchIndex(rt.fromJSString(params.locale!))), {
+  new Response(rt.toJSString(SearchIndex(rt.fromJSString(""), rt.fromJSString(params.locale!))), {
     headers: { "content-type": "text/plain; charset=utf-8" },
   });

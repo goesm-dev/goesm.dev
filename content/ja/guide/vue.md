@@ -1,5 +1,5 @@
 ---
-description: gosfc は Vue コンポーネントと .astro ファイルで本物の Go を動かし、JavaScript から Go のパッケージを import できるようにします。ドキュメントは goesm.dev/gosfc にあります。
+description: gosfc は Vue コンポーネントと .astro ファイルで Go を動かし、JavaScript から Go のパッケージを import できるようにします。ドキュメントは goesm.dev/gosfc にあります。
 ---
 
 # Vue と Astro (gosfc)

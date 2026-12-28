@@ -4,7 +4,7 @@ description: goesm.dev is built with goesm. Its VitePress-style docs engine is a
 
 # How this site is built
 
-goesm.dev is built with goesm. The documentation engine, the Markdown renderer,
+The documentation engine, the Markdown renderer,
 the code highlighter and the search are Go packages. goesm compiles them into ES
 modules, [gosfc](./vue.md) connects them to Astro and Vue, and Astro writes static
 HTML. Its source is [goesm-dev/goesm.dev](https://github.com/goesm-dev/goesm.dev).
@@ -71,7 +71,7 @@ isDoc := head.Found && head.Layout == "doc"
     <title>{head.title}</title>
 ```
 
-Some parts stay TypeScript, each for a reason:
+Some parts stay TypeScript:
 
 - `src/pages/[...slug].astro` lists the pages in `getStaticPaths`, an export, and a Go frontmatter cannot export anything. Its frontmatter calls Go through a `go:` import: `Routes().map(...)`.
 - The Markdown versions, llms.txt, the search indexes and the sitemap are Astro endpoints (`.ts` files). Each is a few lines that return what a Go function writes.
@@ -118,9 +118,11 @@ the first search. The query code avoids `strings`, `sort` and `strconv` on
 purpose: with goesm today, importing them also brings in Unicode tables and
 reflection, which would make the island many times larger.
 
-## For AI agents
+The heavy work, which is Markdown, highlighting and indexing, is done at build time.
+Searching the index, about 100 KB of text per language, is fast enough in
+JavaScript, so the site does not use WebAssembly.
 
-The site is written for programs as well as for people:
+## For AI agents
 
 - Every page has a Markdown version next to it: `/guide/getting-started/` is
   also `/guide/getting-started.md`, with includes expanded, containers as block
@@ -142,17 +144,9 @@ The site is written for programs as well as for people:
 The Markdown and the llms.txt files are written by press at build time, from
 the same pages as the HTML.
 
-## No WebAssembly needed
-
-TinyGo and WebAssembly were an option for heavy work in the browser. Nothing on
-this site turned out to need it: the heavy work (Markdown, highlighting, the
-index) is done at build time, and searching the index (about 100 KB of text per language) is fast in
-plain JavaScript. The islands stay small and call the DOM directly.
-
 ## Docs synced from the repositories
 
 The reference pages and the README sections are not copied by hand.
 `cmd/syncdocs` reads them from the goesm and gosfc repositories at the versions
 in `go.mod`, rewrites their links and images, and writes them under `content/`.
-CI runs it with `-check`, so the site cannot drift from the versions it
-documents.
+CI runs it with `-check` and fails when the pages differ from those versions.

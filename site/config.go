@@ -63,7 +63,7 @@ var en = &press.Locale{
 		Language:      "Language",
 		NotFound:      "Page not found",
 		NotFoundText:  "There is no page at this address.",
-		BackHome:      "Take me home",
+		BackHome:      "Back to home",
 		CopyCode:      "Copy code",
 		Copied:        "Copied",
 		Footer:        "Released under the BSD 3-Clause License. This site is built with goesm, gosfc, Astro and Vue.",

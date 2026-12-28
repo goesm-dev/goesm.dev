@@ -4,7 +4,7 @@ description: goesm.dev は goesm で作られています。VitePress 風のド�
 
 # このサイトの作り方
 
-goesm.dev は goesm で作られています。ドキュメントエンジン、Markdown のレンダラー、
+ドキュメントエンジン、Markdown のレンダラー、
 コードのハイライト、検索はすべて Go のパッケージです。goesm がそれを ES モジュールに
 コンパイルし、[gosfc](./vue.md) が Astro と Vue につなぎ、Astro が静的な HTML を
 書き出します。ソースは [goesm-dev/goesm.dev](https://github.com/goesm-dev/goesm.dev) です。
@@ -71,7 +71,7 @@ isDoc := head.Found && head.Layout == "doc"
     <title>{head.title}</title>
 ```
 
-次の部分は、それぞれの理由で TypeScript のままです。
+次の部分は TypeScript のままです。
 
 - `src/pages/[...slug].astro` は `getStaticPaths` でページを列挙します。これは export であり、Go のフロントマターからは export できません。このフロントマターも `go:` の import で Go を呼び、`Routes().map(...)` とするだけです。
 - Markdown 版、llms.txt、検索インデックス、サイトマップは Astro のエンドポイント（`.ts` ファイル）です。どれも Go の関数が書いた内容を返す数行のコードです。
@@ -118,9 +118,10 @@ Vue 本体のほかに、goesm のランタイムと `syscall/js` を共有し�
 今の goesm では、これらを import すると Unicode のテーブルやリフレクションも一緒に
 入り、アイランドが何倍にも大きくなるためです。
 
-## AI エージェント向け
+重い処理である Markdown の変換、ハイライト、インデックス作成はビルド時に行います。
+1 言語あたり約 100 KB のインデックスは JavaScript で十分に速く検索できるため、このサイトは WebAssembly を使いません。
 
-このサイトは、人だけでなくプログラムからも読めるように作っています。
+## AI エージェント向け
 
 - 各ページには Markdown 版があります。`/guide/getting-started/` の Markdown 版は
   `/guide/getting-started.md` です。インクルードを展開し、コンテナを引用に変え、
@@ -141,16 +142,9 @@ Vue 本体のほかに、goesm のランタイムと `syscall/js` を共有し�
 
 Markdown 版と llms.txt は、HTML と同じページから press がビルド時に書き出します。
 
-## WebAssembly は不要でした
-
-ブラウザでの重い処理には TinyGo と WebAssembly を使う選択肢もありました。このサイトでは
-必要になりませんでした。重い処理 (Markdown、ハイライト、インデックス作成) はビルド時に
-済んでいて、インデックス (1 言語あたり約 100 KB のテキスト) の検索は素の JavaScript で十分に速いからです。アイランドは
-小さいままで、DOM を直接呼べます。
-
 ## リポジトリから同期するドキュメント
 
 リファレンスのページと README の各セクションは、手でコピーしていません。
 `cmd/syncdocs` が goesm と gosfc のリポジトリから `go.mod` のバージョンのものを読み、
 リンクと画像を書き換えて `content/` に書き出します。CI は `-check` 付きで実行するので、
-サイトが説明しているバージョンとずれることはありません。
+ページがそのバージョンと異なる場合は CI が失敗します。

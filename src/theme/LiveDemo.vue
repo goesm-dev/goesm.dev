@@ -3,7 +3,7 @@
     <div class="demo-text">
       <h2>{{ t.title }}</h2>
       <p>{{ t.lead }}</p>
-      <p class="demo-note">{{ t.note }} <code>{{ exact }}</code> · JavaScript: <code>{{ float }}</code></p>
+      <p class="demo-note">{{ t.note }} <code>{{ exact }}</code><br />JavaScript: <code>{{ float }}</code></p>
     </div>
     <div class="demo-card">
       <table>

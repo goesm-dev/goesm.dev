@@ -2,7 +2,7 @@
   <main id="main" class="home">
     <section class="hero">
       <div class="hero-text">
-        <h1 class="hero-name"><span class="clip">{{ home.hero.name }}</span></h1>
+        <h1 class="hero-name">{{ home.hero.name }}</h1>
         <p class="hero-title">{{ home.hero.text }}</p>
         <p class="hero-tagline">{{ home.hero.tagline }}</p>
         <div class="hero-actions">
@@ -18,13 +18,11 @@
         </div>
       </div>
       <div v-if="home.hero.image" class="hero-image">
-        <div class="hero-glow" aria-hidden="true"></div>
         <img :src="home.hero.image" :alt="home.hero.name" width="1000" height="250" fetchpriority="high" />
       </div>
     </section>
     <section class="features">
       <component :is="f.link ? 'a' : 'div'" v-for="f in home.features" :key="f.title" class="feature" :href="f.link || undefined">
-        <div class="feature-icon" aria-hidden="true">{{ f.icon }}</div>
         <h2 class="feature-title">{{ f.title }}</h2>
         <p class="feature-details">{{ f.details }}</p>
       </component>

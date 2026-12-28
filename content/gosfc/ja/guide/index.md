@@ -1,5 +1,5 @@
 ---
-description: gosfc は、Vue コンポーネントの <script setup> と .astro ファイルのフロントマターと <script> を本物の Go にする薄い統合レイヤーです。Go は goesm がコンパイルします。
+description: gosfc は、Vue コンポーネントの <script setup> と .astro ファイルのフロントマターと <script> を Go で書けるようにします。Go は goesm がコンパイルします。
 ---
 
 # gosfc とは

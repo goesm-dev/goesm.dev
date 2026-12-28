@@ -1,5 +1,5 @@
 ---
-description: gosfc runs real Go in Vue components and .astro files, and lets JavaScript import Go packages. Its documentation is at goesm.dev/gosfc.
+description: gosfc runs Go in Vue components and .astro files, and lets JavaScript import Go packages. Its documentation is at goesm.dev/gosfc.
 ---
 
 # Vue and Astro (gosfc)

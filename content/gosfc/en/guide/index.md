@@ -1,5 +1,5 @@
 ---
-description: gosfc is a thin integration layer that lets the <script setup> of a Vue component, and the frontmatter and <script> of an .astro file, be real Go, compiled by goesm.
+description: gosfc lets the <script setup> of a Vue component, and the frontmatter and <script> of an .astro file, be Go, compiled by goesm.
 ---
 
 # What is gosfc?

@@ -1,10 +1,10 @@
 ---
 layout: home
-description: gosfc runs real Go in Vue components and .astro files, the <script setup> of a .vue file and the frontmatter and <script> of an .astro file. Compiled to plain JavaScript by goesm, no WebAssembly.
+description: gosfc runs Go in Vue components and .astro files, the <script setup> of a .vue file and the frontmatter and <script> of an .astro file. Compiled to plain JavaScript by goesm, no WebAssembly.
 hero:
   name: gosfc
   text: Go in Vue and Astro
-  tagline: Write <script setup lang="go"> in a .vue file, or ---go frontmatter in an .astro file. It is real Go, compiled by goesm to plain JavaScript; Vue and Astro render it, and Vite builds it.
+  tagline: Write <script setup lang="go"> in a .vue file, or ---go frontmatter in an .astro file. goesm compiles the Go to JavaScript, Vue and Astro render it, and Vite builds it.
   actions:
     - theme: brand
       text: Get started
@@ -12,31 +12,22 @@ hero:
     - theme: alt
       text: What is gosfc?
       link: /guide/
-    - theme: alt
-      text: GitHub
-      link: https://github.com/goesm-dev/gosfc
 features:
-  - icon: 🐹
-    title: Real Go
+  - title: Ordinary Go packages
     details: The Go block imports ordinary Go packages from your go.mod. gopls, go vet and go test keep working on them.
     link: /guide/go-block
-  - icon: 🧩
-    title: Still a Vue SFC
+  - title: Works with Vue SFCs
     details: The template, styles and the rest of the file are left to Vue. Components with lang="ts" keep working alongside.
-  - icon: 🚀
-    title: Go in .astro files
+  - title: Go in .astro files
     details: One integration for Astro. The frontmatter of an .astro file can be Go, <script lang="go"> runs Go in the browser, and Vue components render on the server and hydrate as islands.
     link: /guide/astro
-  - icon: ⚡
-    title: No WebAssembly
+  - title: No WebAssembly
     details: goesm compiles the Go to ES modules. The client JS of the benchmark page is 13% larger (gzip) than the same components in TypeScript.
     link: /guide/benchmark
-  - icon: 🎯
-    title: Errors point at your file
+  - title: Errors point at your file
     details: Go's diagnostics, the source maps and the stack trace of a panic all point at lines of the .vue or .astro file.
     link: /reference/architecture
-  - icon: 🔁
-    title: Hot reload
+  - title: Hot reload
     details: A template edit re-renders and keeps the Go state; a Go edit reloads the component, and so does editing a .go file it uses.
     link: /reference/architecture
 ---
@@ -91,7 +82,7 @@ functions. A `<script lang="go">` in the template runs Go in the browser
 
 ## Who does what
 
-gosfc only connects tools that already exist: goesm compiles Go, the Vue
+goesm compiles Go, the Vue
 tooling compiles SFCs and templates, Astro compiles `.astro` files and renders
 pages, and Vite builds.
 [The architecture](./reference/architecture.md) has the details.
